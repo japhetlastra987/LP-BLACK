@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleDisplayName</key>
+  <string>Pulso</string>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>Pulso requiere acceso a dispositivos de audio y micrófono para operar interfaces USB externas mediante CoreAudio y habilitar el canal de Talkback del Director Musical (MD).</string>
+  <key>NSLocalNetworkUsageDescription</key>
+  <string>Pulso utiliza la red local (WiFi / Ethernet) para sincronizar hasta 4 computadoras por WebSocket (puerto 8787), enviar escenas a QLC+, FreeStyler, ProPresenter y OBS Studio, y mostrar el teleprompter Stage View en los teléfonos de los músicos (puerto 8080).</string>
+  <key>NSBonjourServices</key>
+  <array>
+    <string>_pulso-sync._tcp</string>
+    <string>_pulso-sync._udp</string>
+  </array>
+</dict>
+</plist>

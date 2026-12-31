@@ -1,0 +1,80 @@
+name: Compilar Instalador Pulso (Windows & macOS)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build-windows:
+    name: Windows Installer (.exe / .msi)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: "./src-tauri -> target"
+
+      - name: Install JS dependencies
+        run: npm install
+
+      - name: Generate Tauri icons
+        run: npx --yes @tauri-apps/cli@2 icon src-tauri/app-icon.png
+
+      - name: Build Windows installer (.exe / .msi)
+        run: npx --yes @tauri-apps/cli@2 build --bundles nsis,msi
+
+      - name: Upload Windows installer (.exe / .msi)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Pulso-Windows-Installer
+          path: |
+            src-tauri/target/release/bundle/nsis/*.exe
+            src-tauri/target/release/bundle/msi/*.msi
+
+  build-macos:
+    name: macOS Installer (.dmg)
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: "./src-tauri -> target"
+
+      - name: Install JS dependencies
+        run: npm install
+
+      - name: Generate Tauri icons
+        run: npx --yes @tauri-apps/cli@2 icon src-tauri/app-icon.png
+
+      - name: Build macOS installer (.dmg)
+        run: npx --yes @tauri-apps/cli@2 build --bundles dmg
+
+      - name: Upload macOS installer (.dmg)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Pulso-macOS-Installer
+          path: src-tauri/target/release/bundle/dmg/*.dmg

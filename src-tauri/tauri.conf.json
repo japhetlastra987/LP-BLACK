@@ -1,0 +1,84 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Pulso",
+  "version": "1.0.0",
+  "identifier": "com.pulso.liveaudio",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:3000",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Pulso",
+        "width": 1440,
+        "height": 860,
+        "minWidth": 960,
+        "minHeight": 640,
+        "resizable": true,
+        "fullscreen": false,
+        "theme": "Dark",
+        "backgroundColor": "#0B0D11"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' asset: http://asset.localhost; img-src 'self' data: blob: asset:; media-src 'self' blob: asset: http://asset.localhost; style-src 'self' 'unsafe-inline'; connect-src 'self' http://127.0.0.1:* http://localhost:* ws://127.0.0.1:* ws://localhost:* ws: wss: https://www.googleapis.com https://oauth2.googleapis.com https://github.com https://*.githubusercontent.com"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "createUpdaterArtifacts": false,
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "category": "Music",
+    "shortDescription": "Estación de trabajo multitrack en vivo con baja latencia y enrutamiento multicanal",
+    "longDescription": "Reproduce secuencias multitrack sample-accurate con salidas físicas independientes (ASIO/WASAPI/CoreAudio/ALSA/JACK/Oboe), cuantización de secciones por Guía y operación 100% offline.",
+    "windows": {
+      "wix": {
+        "language": "es-ES"
+      },
+      "nsis": {
+        "displayLanguageSelector": true,
+        "languages": ["Spanish", "English"]
+      }
+    },
+    "macOS": {
+      "frameworks": [],
+      "minimumSystemVersion": "11.0",
+      "signingIdentity": null
+    },
+    "linux": {
+      "deb": {
+        "depends": ["libasound2", "libjack-jackd2-0 | libjack0", "libwebkit2gtk-4.1-0", "libgtk-3-0"]
+      },
+      "appimage": {
+        "bundleMediaFramework": true
+      }
+    },
+    "android": {
+      "minSdkVersion": 26,
+      "autoIncrementVersionCode": true
+    }
+  },
+  "plugins": {
+    "fs": {
+      "requireLiteralLeadingDot": false
+    },
+    "updater": {
+      "pubkey": "REPLACE_WITH_YOUR_TAURI_SIGNER_PUBKEY",
+      "endpoints": [
+        "https://github.com"
+      ]
+    }
+  }
+}

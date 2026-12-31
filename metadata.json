@@ -1,0 +1,6 @@
+{
+  "name": "Pulso",
+  "description": "Consola y secuenciador multitrack para ejecución en vivo con reloj preciso, saltos cuantizados, mezclador multicanal, control MIDI/DMX y operación offline.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
